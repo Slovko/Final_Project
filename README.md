@@ -28,6 +28,16 @@
 
 ## Документація
 
-[Project Concept — Сімейний бюджет (PDF)](./Project-Concept-Family-Budget.pdf)
+Уся документація лежить у папці [docs/](./docs/):
+
+- [Project Concept — Сімейний бюджет (PDF)](./docs/Project-Concept-Family-Budget.pdf)
+- [Project Design — попередня домашня робота (PDF)](./docs/Project-Design-Family-Budget.pdf)
+- [Домашня робота Модуль 14 — підсумковий PDF](./docs/Модуль_14_Проєктування_даних_критерії_приймання_декомпозиція_прототипування_застосунку.pdf)
+- [Project Design Модуль 14 (Markdown)](./docs/Project-Design-Module-14-Family-Budget.md)
+- [Data Model](./docs/DATA_MODEL.md)
+- [Acceptance Criteria](./docs/ACCEPTANCE_CRITERIA.md)
+- [Tasks](./docs/TASKS.md)
+- [Prototype prompts and verification plan](./docs/PROTOTYPE.md)
+- [Design QA](./docs/design-qa.md)
 
 [GitHub-репозиторій](https://github.com/Slovko/Final_Project)
