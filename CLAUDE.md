@@ -30,6 +30,8 @@
 | `lib/storage.ts` | Єдине місце доступу до `localStorage` |
 | `public/` | Статичні файли (зображення) |
 | `tests/` | E2E-тести Playwright; конфіг — `playwright.config.ts` |
+| `supabase/migrations/` | SQL-міграції Supabase — точні копії застосованих у dev-проєкті |
+| `types/database.ts` | Типи бази, згенеровані Supabase (вручну не редагуються) |
 | `docs/` | Документація проєкту |
 
 Документація:
