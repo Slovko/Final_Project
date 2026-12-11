@@ -1,4 +1,4 @@
-import type { Category, Transaction } from "./types";
+import type { Category, CategoryId, Transaction } from "./types";
 
 export const DEFAULT_MONTHLY_LIMIT = 60000;
 
@@ -27,7 +27,24 @@ export function demoTransactions(): Transaction[] {
   ];
 }
 
-export const money = (amount: number) => new Intl.NumberFormat("uk-UA", { maximumFractionDigits: 0 }).format(amount) + " ₴";
+/** Чи належить рядок до фіксованого каталогу категорій MVP. */
+export function isCategoryId(value: string): value is CategoryId {
+  return initialCategories.some((item) => item.id === value);
+}
+
+/** Сума або ліміт: скінченне число, більше за 0. */
+export function isPositiveAmount(value: number) {
+  return Number.isFinite(value) && value > 0;
+}
+
+/** Дата у форматі YYYY-MM-DD, що існує в календарі (без 2026-02-30). */
+export function isValidDate(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(value + "T00:00:00Z");
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+export const money =(amount: number) => new Intl.NumberFormat("uk-UA", { maximumFractionDigits: 0 }).format(amount) + " ₴";
 export const today = () => new Date().toISOString().slice(0, 10);
 export const monthKey = (date: string) => date.slice(0, 7);
 
