@@ -44,7 +44,35 @@ export function isValidDate(value: string) {
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 }
 
-export const money =(amount: number) => new Intl.NumberFormat("uk-UA", { maximumFractionDigits: 0 }).format(amount) + " ₴";
+/** Ліміт зі сховища: число, скінченне й більше за 0. */
+export function isPositiveLimit(value: unknown): value is number {
+  return typeof value === "number" && isPositiveAmount(value);
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/** Операція зі сховища відповідає DATA_MODEL.md: відома категорія, сума > 0, валідна дата. */
+export function isTransaction(value: unknown): value is Transaction {
+  if (!isRecord(value)) return false;
+  const { id, title, category, amount, type, date } = value;
+  return typeof id === "string" && id !== ""
+    && typeof title === "string" && title.trim() !== ""
+    && typeof category === "string" && isCategoryId(category)
+    && isPositiveLimit(amount)
+    && (type === "expense" || type === "income")
+    && typeof date === "string" && isValidDate(date);
+}
+
+/** Запис категорії зі сховища: з нього беремо лише ліміт відомої категорії. */
+export function categoryLimitOf(value: unknown): { id: CategoryId; limit: number } | null {
+  if (!isRecord(value)) return null;
+  const { id, limit } = value;
+  return typeof id === "string" && isCategoryId(id) && isPositiveLimit(limit) ? { id, limit } : null;
+}
+
+export const money = (amount: number) => new Intl.NumberFormat("uk-UA", { maximumFractionDigits: 0 }).format(amount) + " ₴";
 export const today = () => new Date().toISOString().slice(0, 10);
 export const monthKey = (date: string) => date.slice(0, 7);
 
