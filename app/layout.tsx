@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Sidebar } from "@/components/Sidebar";
+import { Topbar } from "@/components/Topbar";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -7,6 +9,14 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="uk"><body>{children}</body></html>;
+  return <html lang="uk"><body>
+    <main className="app-shell">
+      <Sidebar />
+      <section className="main-column">
+        <Topbar />
+        {children}
+      </section>
+    </main>
+  </body></html>;
 }
 

@@ -179,3 +179,25 @@
 .transaction-line>.transaction-delete:hover,.transaction-line>.transaction-delete:focus-visible{background:#fdecec;color:#d92d20}
 @media(max-width:1100px){.transaction-table.with-actions .transaction-head,.transaction-table.with-actions .transaction-line{grid-template-columns:125px 165px minmax(160px,1fr) 90px 40px}}
 @media(max-width:700px){.transaction-table.with-actions .transaction-head,.transaction-table.with-actions .transaction-line{grid-template-columns:78px 90px minmax(80px,1fr) 74px 30px}.transaction-line>.transaction-delete{width:28px;height:28px}}
+/* Модуль 16: меню й посилання-кнопки, каркас «Бюджети», сторінка 404 */
+a.nav-link,a.view-all,a.add-button{text-decoration:none}
+.budgets-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:22px}
+.budget-block{padding:24px;border:1px solid #dfe4ec;border-radius:10px}
+.budget-block h2{margin:6px 0 10px;color:#172c50;font:800 19px Manrope,sans-serif;letter-spacing:-.5px}
+.budget-block-stub{border-style:dashed;background:#f8fafd}
+.budget-block-stub .modal-help{margin:0}
+.not-found{display:grid;justify-items:start;gap:12px;max-width:560px;padding:70px 0}
+.not-found h1{margin:0;color:#12284e;font:800 36px/1.13 Manrope,sans-serif;letter-spacing:-1.1px}
+.not-found p{margin:0 0 8px;color:#64738c;font-size:15px;line-height:1.45}
+.not-found .add-button{width:auto;height:auto;padding:12px 16px;font-size:14px}
+/* Модуль 16: другорядна кнопка (components/ui/Button, variant="secondary") і дія в порожньому стані */
+.secondary-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;border:1px solid #dfe4ec;border-radius:7px;background:#fff;color:var(--blue);font-size:13px;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s}
+.secondary-button:hover{border-color:var(--blue);background:var(--soft-blue)}
+.empty-list .secondary-button{justify-self:center;margin-top:6px}
+/* Модуль 16: помилки полів форми (docs/FORMS.md) і кнопка під час збереження */
+.modal-form input[aria-invalid="true"],.modal-form select[aria-invalid="true"]{border-color:#d92d20;background:#fffbfa}
+.field-error{margin-top:-7px;color:#d92d20;font-size:12px;font-weight:600}
+.submit-button:disabled{background:#8fb0f5;cursor:wait}
+/* Модуль 16, мобільна версія: показати пункт «Бюджети» (старе правило ховало 3-й пункт меню)
+   і лишити кнопку «Додати транзакцію» іконкою — правило з max-width:1100px повертало їй текст, який вилазив за край */
+@media(max-width:700px){.side-nav .nav-link{flex:1 1 0;min-width:0;gap:4px;padding:7px 4px}.side-nav .nav-link svg{width:16px;height:16px;flex:0 0 auto}.side-nav .nav-link:nth-child(3){display:flex}.page-heading .add-button{padding:0;font-size:0}}

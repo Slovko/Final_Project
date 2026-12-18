@@ -20,13 +20,18 @@
 
 | Шлях | Що там |
 |---|---|
-| `app/page.tsx` | Єдина сторінка: тримає стан UI (вкладка, місяць, модалка, пошук) і збирає компоненти |
-| `app/layout.tsx` | Кореневий layout, `<html lang="uk">`, метадані |
+| `app/layout.tsx` | Кореневий layout: `<html lang="uk">`, метадані, бічне меню й верхня панель для всіх екранів |
+| `app/page.tsx`, `app/transactions/page.tsx`, `app/budgets/page.tsx` | Серверні сторінки маршрутів за Screen Map; лише показують компонент екрана |
+| `app/not-found.tsx` | Сторінка 404 для невідомих адрес |
 | `app/globals.css` | Усі стилі |
-| `components/` | UI-компоненти, один компонент на файл (`Sidebar`, `Metrics`, `TransactionList`, форми, `Modal`…) |
+| `components/` | UI-компоненти, один компонент на файл. `*Screen` — екрани зі станом (`OverviewScreen`, `TransactionsScreen`, `BudgetsScreen`); `NavMenu` — меню з підсвічуванням активного пункту |
+| `components/ui/` | Базові компоненти без доменної логіки: `Button`, `SectionHeading`, `EmptyState`, `SearchInput`, `FormField`. Перед новим елементом шукай готовий тут |
 | `hooks/useBudgetData.ts` | Завантаження/збереження даних бюджету, додавання й видалення операцій |
+| `hooks/useMonth.ts` | Вибраний місяць в адресі `?month=YYYY-MM` |
 | `lib/types.ts` | Усі доменні типи |
-| `lib/budget.ts` | Каталог категорій, демо-операції, чисті функції (форматування, місяці, відсотки) |
+| `lib/data.ts` | Мок-дані за `DATA_MODEL.md` (каталог категорій, демо-операції, типовий ліміт) і функції `get…` для них — єдине джерело даних для екранів |
+| `lib/budget.ts` | Чисті функції: перевірки (type guards), форматування, місяці, суми, відсотки |
+| `lib/validation.ts` | Перевірка форм за [docs/FORMS.md](docs/FORMS.md): помилки по полях і готова операція |
 | `lib/storage.ts` | Єдине місце доступу до `localStorage` |
 | `public/` | Статичні файли (зображення) |
 | `tests/` | E2E-тести Playwright; конфіг — `playwright.config.ts` |
@@ -35,8 +40,10 @@
 | `docs/` | Документація проєкту |
 
 Документація:
+- Проєкт і Screen Map (розділ 7) — [docs/Project-Design-Family-Budget.md](docs/Project-Design-Family-Budget.md)
 - Модель даних — [docs/DATA_MODEL.md](docs/DATA_MODEL.md)
 - Критерії приймання — [docs/ACCEPTANCE_CRITERIA.md](docs/ACCEPTANCE_CRITERIA.md)
+- Правила форм (поля, помилки, поведінка) — [docs/FORMS.md](docs/FORMS.md)
 - Задачі — [docs/TASKS.md](docs/TASKS.md)
 - План прототипу — [docs/PROTOTYPE.md](docs/PROTOTYPE.md)
 - Журнал роботи з агентом — [docs/AGENT_LOG.md](docs/AGENT_LOG.md)
@@ -62,12 +69,21 @@
 3. Звертатися до `localStorage` можна тільки через `lib/storage.ts`. Ключі — лише з `STORAGE_KEYS`.
 4. Обчислення (суми, відсотки, місяці) — чисті функції в `lib/`, без React. Компоненти лише показують дані.
 5. Один компонент — один файл у `components/`, назва файлу = назва компонента в PascalCase.
-6. Директива `"use client"` стоїть тільки в `app/page.tsx`; компоненти, що імпортуються з неї, її не потребують.
+6. Директива `"use client"` — лише в компонентах, яким вона справді потрібна (стан, хуки, події, API браузера): `NavMenu`, `TodayDate`, екрани `*Screen`. Сторінки в `app/` і `layout.tsx` лишаються серверними; компоненти, які імпортує клієнтський компонент, директиви не потребують.
 7. Імпорти між папками — через аліас `@/` (`@/lib/types`), не через `../../`.
 8. Гроші показуються лише через `money()` з `lib/budget.ts`. Суми й ліміти — скінченні числа більші за 0; дата — рядок `YYYY-MM-DD`.
 9. Нові стилі дописуються в `app/globals.css` з використанням наявних кольорів (`#155eef`, `#14223e`, `#dfe4ec`…). Інлайн-стилі — тільки для динамічних значень (ширина прогрес-бару).
 10. Перед завершенням задачі `npm run build` проходить без помилок і попереджень TypeScript.
 11. Помилки TypeScript не обходяться через `as`, `@ts-ignore` чи `any`. Рядок ззовні (значення `<select>`, `<input>`, дані з `localStorage`) звужується до доменного типу type guard-функцією з `lib/` (наприклад, `isCategoryId`). *Правило з T01: `categoryIcon.ts` через `as` ховав, що категорія могла бути будь-яким рядком.*
+
+## Інтерфейс
+
+- Маршрути — строго за Screen Map у [docs/Project-Design-Family-Budget.md](docs/Project-Design-Family-Budget.md) (розділ 7); новий екран — спочатку в Screen Map.
+- Екрани беруть дані тільки через `lib/data.ts` (мок-дані до модуля 20).
+- `"use client"` — тільки для компонентів, яким це справді потрібно.
+- Базові компоненти — у `components/ui/`. Перед створенням нового елемента перевір, чи немає готового в `components/ui/`.
+- Не копіюй розмітку між екранами: повторюється двічі — винось у компонент.
+- Форми — спершу правила в [docs/FORMS.md](docs/FORMS.md) (поля, помилки, поведінка), потім код за цією таблицею.
 
 ## База даних
 
