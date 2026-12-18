@@ -47,7 +47,12 @@ export function categoryLimitOf(value: unknown): { id: CategoryId; limit: number
 }
 
 export const money = (amount: number) => new Intl.NumberFormat("uk-UA", { maximumFractionDigits: 0 }).format(amount) + " ₴";
-export const today = () => new Date().toISOString().slice(0, 10);
+/** Сьогоднішня дата за місцевим часом користувача, YYYY-MM-DD (не за UTC: після півночі UTC може бути ще вчора). */
+export function today() {
+  const now = new Date();
+  const pad = (value: number) => String(value).padStart(2, "0");
+  return now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+}
 export const monthKey = (date: string) => date.slice(0, 7);
 
 /** Місяць у форматі YYYY-MM, наприклад з адреси `?month=2026-12`. */
