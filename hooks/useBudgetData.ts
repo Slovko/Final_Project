@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { DEFAULT_MONTHLY_LIMIT, demoTransactions, initialCategories } from "@/lib/budget";
+import { getCategories, getDefaultBudgetSettings, getDemoTransactions } from "@/lib/data";
 import {
   loadCategoryLimits, loadDeletedDemoIds, loadMonthlyLimit, loadTransactions, STORAGE_KEYS, writeStorage,
 } from "@/lib/storage";
@@ -7,9 +7,9 @@ import type { Category, Transaction } from "@/lib/types";
 
 /** Стан бюджету, який завантажується з localStorage і зберігається туди при кожній зміні. */
 export function useBudgetData() {
-  const [categories, setCategories] = useState<Category[]>(initialCategories);
+  const [categories, setCategories] = useState<Category[]>(getCategories);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
-  const [monthlyLimit, setMonthlyLimit] = useState(DEFAULT_MONTHLY_LIMIT);
+  const [monthlyLimit, setMonthlyLimit] = useState(() => getDefaultBudgetSettings().monthlyLimit);
   const [deletedDemoIds, setDeletedDemoIds] = useState<string[]>([]);
   const [ready, setReady] = useState(false);
   // Остання помилка сховища; показати її в інтерфейсі — задача T03.
@@ -21,14 +21,14 @@ export function useBudgetData() {
     const limits = loadCategoryLimits();
     if (!limits.ok) errors.push(limits.error);
     const storedLimits = limits.ok ? limits.value : null;
-    setCategories(initialCategories.map((base) => {
+    setCategories(getCategories().map((base) => {
       const limit = storedLimits?.[base.id];
       return limit === undefined ? base : { ...base, limit };
     }));
 
     // Демо-операції щоразу беруться з коду, тому зі сховища читаємо лише операції користувача
     // і список демо-операцій, які користувач видалив.
-    const demo = demoTransactions();
+    const demo = getDemoTransactions();
     const demoIds = new Set(demo.map((item) => item.id));
     const deletedResult = loadDeletedDemoIds();
     if (!deletedResult.ok) errors.push(deletedResult.error);
@@ -41,7 +41,7 @@ export function useBudgetData() {
 
     const limit = loadMonthlyLimit();
     if (!limit.ok) errors.push(limit.error);
-    setMonthlyLimit((limit.ok && limit.value) || DEFAULT_MONTHLY_LIMIT);
+    setMonthlyLimit((limit.ok && limit.value) || getDefaultBudgetSettings().monthlyLimit);
 
     setStorageError(errors[0] ?? null);
     setReady(true);
@@ -64,7 +64,7 @@ export function useBudgetData() {
 
   function deleteTransaction(id: string) {
     setTransactions((items) => items.filter((item) => item.id !== id));
-    if (demoTransactions().some((item) => item.id === id)) {
+    if (getDemoTransactions().some((item) => item.id === id)) {
       setDeletedDemoIds((ids) => ids.includes(id) ? ids : [...ids, id]);
     }
   }
