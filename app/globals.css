@@ -194,3 +194,6 @@ a.nav-link,a.view-all,a.add-button{text-decoration:none}
 .secondary-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;border:1px solid #dfe4ec;border-radius:7px;background:#fff;color:var(--blue);font-size:13px;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s}
 .secondary-button:hover{border-color:var(--blue);background:var(--soft-blue)}
 .empty-list .secondary-button{justify-self:center;margin-top:6px}
+/* Модуль 16, мобільна версія: показати пункт «Бюджети» (старе правило ховало 3-й пункт меню)
+   і лишити кнопку «Додати транзакцію» іконкою — правило з max-width:1100px повертало їй текст, який вилазив за край */
+@media(max-width:700px){.side-nav .nav-link{flex:1 1 0;min-width:0;gap:4px;padding:7px 4px}.side-nav .nav-link svg{width:16px;height:16px;flex:0 0 auto}.side-nav .nav-link:nth-child(3){display:flex}.page-heading .add-button{padding:0;font-size:0}}
