@@ -20,11 +20,13 @@
 
 | Шлях | Що там |
 |---|---|
-| `app/page.tsx` | Єдина сторінка: тримає стан UI (вкладка, місяць, модалка, пошук) і збирає компоненти |
-| `app/layout.tsx` | Кореневий layout, `<html lang="uk">`, метадані |
+| `app/layout.tsx` | Кореневий layout: `<html lang="uk">`, метадані, бічне меню й верхня панель для всіх екранів |
+| `app/page.tsx`, `app/transactions/page.tsx`, `app/budgets/page.tsx` | Серверні сторінки маршрутів за Screen Map; лише показують компонент екрана |
+| `app/not-found.tsx` | Сторінка 404 для невідомих адрес |
 | `app/globals.css` | Усі стилі |
-| `components/` | UI-компоненти, один компонент на файл (`Sidebar`, `Metrics`, `TransactionList`, форми, `Modal`…) |
+| `components/` | UI-компоненти, один компонент на файл. `*Screen` — екрани зі станом (`OverviewScreen`, `TransactionsScreen`, `BudgetsScreen`); `NavMenu` — меню з підсвічуванням активного пункту |
 | `hooks/useBudgetData.ts` | Завантаження/збереження даних бюджету, додавання й видалення операцій |
+| `hooks/useMonth.ts` | Вибраний місяць в адресі `?month=YYYY-MM` |
 | `lib/types.ts` | Усі доменні типи |
 | `lib/budget.ts` | Каталог категорій, демо-операції, чисті функції (форматування, місяці, відсотки) |
 | `lib/storage.ts` | Єдине місце доступу до `localStorage` |
@@ -35,6 +37,7 @@
 | `docs/` | Документація проєкту |
 
 Документація:
+- Проєкт і Screen Map (розділ 7) — [docs/Project-Design-Family-Budget.md](docs/Project-Design-Family-Budget.md)
 - Модель даних — [docs/DATA_MODEL.md](docs/DATA_MODEL.md)
 - Критерії приймання — [docs/ACCEPTANCE_CRITERIA.md](docs/ACCEPTANCE_CRITERIA.md)
 - Задачі — [docs/TASKS.md](docs/TASKS.md)
@@ -62,7 +65,7 @@
 3. Звертатися до `localStorage` можна тільки через `lib/storage.ts`. Ключі — лише з `STORAGE_KEYS`.
 4. Обчислення (суми, відсотки, місяці) — чисті функції в `lib/`, без React. Компоненти лише показують дані.
 5. Один компонент — один файл у `components/`, назва файлу = назва компонента в PascalCase.
-6. Директива `"use client"` стоїть тільки в `app/page.tsx`; компоненти, що імпортуються з неї, її не потребують.
+6. Директива `"use client"` — лише в компонентах, яким вона справді потрібна (стан, хуки, події, API браузера): `NavMenu`, `TodayDate`, екрани `*Screen`. Сторінки в `app/` і `layout.tsx` лишаються серверними; компоненти, які імпортує клієнтський компонент, директиви не потребують.
 7. Імпорти між папками — через аліас `@/` (`@/lib/types`), не через `../../`.
 8. Гроші показуються лише через `money()` з `lib/budget.ts`. Суми й ліміти — скінченні числа більші за 0; дата — рядок `YYYY-MM-DD`.
 9. Нові стилі дописуються в `app/globals.css` з використанням наявних кольорів (`#155eef`, `#14223e`, `#dfe4ec`…). Інлайн-стилі — тільки для динамічних значень (ширина прогрес-бару).

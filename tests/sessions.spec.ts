@@ -25,7 +25,8 @@ test.describe("AC-3.2 (AC12): перехід через межу року", () =
       { id: "u-dec", title: "Новорічні подарунки", category: "fun", amount: 2500, type: "expense", date: "2026-12-20" },
       { id: "u-jan", title: "Зимовий табір", category: "kids", amount: 6000, type: "expense", date: "2027-01-10" },
     ]);
-    await page.getByRole("button", { name: /^Операції/ }).click();
+    await page.getByRole("link", { name: /^Операції/ }).click();
+    await expect(page).toHaveURL(/\/transactions/);
   });
 
   test("AC-3.2: з грудня 2026 «наступний місяць» відкриває січень 2027 з його записами", async ({ page }) => {
@@ -58,7 +59,8 @@ test.describe("AC-3.3 (AC13): порожній стан історії", () => {
   test("AC-3.3: місяць без операцій не показує рядків, пояснює чому і пропонує додати перший запис", async ({ page }) => {
     // Демо-операції всі в листопаді 2026, а грудень 2026 порожній.
     await openApp(page);
-    await page.getByRole("button", { name: /^Операції/ }).click();
+    await page.getByRole("link", { name: /^Операції/ }).click();
+    await expect(page).toHaveURL(/\/transactions/);
     await expect(monthSwitch(page)).toHaveText("грудень 2026");
 
     await expect(rows(page)).toHaveCount(0);
@@ -72,7 +74,8 @@ test.describe("AC-3.3 (AC13): порожній стан історії", () => {
 
   test("AC-3.3: місяць із даними після переходу показує рядки замість порожнього стану", async ({ page }) => {
     await openApp(page);
-    await page.getByRole("button", { name: /^Операції/ }).click();
+    await page.getByRole("link", { name: /^Операції/ }).click();
+    await expect(page).toHaveURL(/\/transactions/);
 
     await page.getByRole("button", { name: "Попередній місяць" }).click();
 

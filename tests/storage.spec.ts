@@ -47,7 +47,8 @@ test.describe("AC16: відновлення даних із браузера", (
 
     await page.reload();
     await page.waitForFunction((key) => localStorage.getItem(key) !== null, KEYS.limit);
-    await page.getByRole("button", { name: /^Операції/ }).click();
+    await page.getByRole("link", { name: /^Операції/ }).click();
+    await expect(page).toHaveURL(/\/transactions/);
 
     await expect(rows(page)).toHaveCount(1);
     await expect(rows(page)).toContainText("Квитки в театр");
@@ -81,7 +82,8 @@ test.describe("AC17: пошкоджені дані та помилки схов�
         "не об'єкт",
       ]),
     });
-    await page.getByRole("button", { name: /^Операції/ }).click();
+    await page.getByRole("link", { name: /^Операції/ }).click();
+    await expect(page).toHaveURL(/\/transactions/);
 
     await expect(rows(page)).toHaveCount(1);
     await expect(rows(page)).toContainText("Перевірка T02");

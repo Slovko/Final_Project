@@ -76,6 +76,19 @@ export const money = (amount: number) => new Intl.NumberFormat("uk-UA", { maximu
 export const today = () => new Date().toISOString().slice(0, 10);
 export const monthKey = (date: string) => date.slice(0, 7);
 
+/** Місяць у форматі YYYY-MM, наприклад з адреси `?month=2026-12`. */
+export function isMonthKey(value: string | null): value is string {
+  return value !== null && /^\d{4}-(0[1-9]|1[0-2])$/.test(value);
+}
+
+export const sumOf = (items: Transaction[]) => items.reduce((sum, item) => sum + item.amount, 0);
+
+/** Операції, дата яких належить місяцю `YYYY-MM`. */
+export const transactionsOfMonth = (items: Transaction[], month: string) => items.filter((item) => monthKey(item.date) === month);
+
+/** Від новіших до старіших. */
+export const newestFirst = (items: Transaction[]) => [...items].sort((a, b) => b.date.localeCompare(a.date));
+
 export function monthLabel(month: string) {
   return new Intl.DateTimeFormat("uk-UA", { month: "long" }).format(new Date(month + "-02")) + " " + month.slice(0, 4);
 }
