@@ -60,6 +60,12 @@ export const sumOf = (items: Transaction[]) => items.reduce((sum, item) => sum +
 /** Операції, дата яких належить місяцю `YYYY-MM`. */
 export const transactionsOfMonth = (items: Transaction[], month: string) => items.filter((item) => monthKey(item.date) === month);
 
+/** Операції, в описі яких є запит (без урахування регістру й пробілів по краях). Порожній запит — усі операції. */
+export function searchByTitle(items: Transaction[], query: string) {
+  const needle = query.trim().toLocaleLowerCase("uk");
+  return needle ? items.filter((item) => item.title.toLocaleLowerCase("uk").includes(needle)) : items;
+}
+
 /** Від новіших до старіших. */
 export const newestFirst = (items: Transaction[]) => [...items].sort((a, b) => b.date.localeCompare(a.date));
 

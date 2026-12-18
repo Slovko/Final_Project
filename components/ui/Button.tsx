@@ -3,15 +3,18 @@ import type { ReactNode } from "react";
 
 type Props = {
   children: ReactNode;
-  /** primary — головна дія екрана (синя кнопка в заголовку), submit — кнопка збереження форми. */
-  variant?: "primary" | "submit";
+  /**
+   * primary — головна дія екрана (синя кнопка в заголовку), submit — кнопка збереження форми,
+   * secondary — другорядна дія (контурна кнопка, наприклад «Скинути пошук»).
+   */
+  variant?: "primary" | "submit" | "secondary";
   /** Якщо передано — рендериться посилання з виглядом кнопки. */
   href?: string;
   type?: "button" | "submit";
   onClick?: () => void;
 };
 
-const variantClass = { primary: "add-button", submit: "submit-button" } as const;
+const variantClass = { primary: "add-button", submit: "submit-button", secondary: "secondary-button" } as const;
 
 /** Базова кнопка застосунку. Вигляд задають наявні класи в globals.css. */
 export function Button({ children, variant = "primary", href, type = "button", onClick }: Props) {

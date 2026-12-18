@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useBudgetData } from "@/hooks/useBudgetData";
 import { useMonth } from "@/hooks/useMonth";
-import { newestFirst, shiftMonthKey, transactionsOfMonth } from "@/lib/budget";
+import { newestFirst, searchByTitle, shiftMonthKey, transactionsOfMonth } from "@/lib/budget";
 import { AddTransactionModal } from "./AddTransactionModal";
 import { MonthSwitch } from "./MonthSwitch";
 import { PageHeading } from "./PageHeading";
@@ -16,14 +16,13 @@ export function TransactionsScreen() {
   const [search, setSearch] = useState("");
   const [adding, setAdding] = useState(false);
 
-  const query = search.toLocaleLowerCase("uk");
-  const visible = newestFirst(transactionsOfMonth(transactions, month))
-    .filter((item) => item.title.toLocaleLowerCase("uk").includes(query));
+  const monthItems = newestFirst(transactionsOfMonth(transactions, month));
+  const visible = searchByTitle(monthItems, search);
 
   return <>
     <PageHeading title="Операції за місяць." onAdd={() => setAdding(true)} />
     <MonthSwitch month={month} onShift={(delta) => setMonth(shiftMonthKey(month, delta))} />
-    <TransactionsPage items={visible} categories={categories} search={search} onSearchChange={setSearch} onDelete={deleteTransaction} />
+    <TransactionsPage items={visible} monthCount={monthItems.length} categories={categories} search={search} onSearchChange={setSearch} onDelete={deleteTransaction} />
 
     {adding && <AddTransactionModal categories={categories} onAdd={addTransaction} onClose={() => setAdding(false)} />}
   </>;

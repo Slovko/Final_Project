@@ -190,3 +190,7 @@ a.nav-link,a.view-all,a.add-button{text-decoration:none}
 .not-found h1{margin:0;color:#12284e;font:800 36px/1.13 Manrope,sans-serif;letter-spacing:-1.1px}
 .not-found p{margin:0 0 8px;color:#64738c;font-size:15px;line-height:1.45}
 .not-found .add-button{width:auto;height:auto;padding:12px 16px;font-size:14px}
+/* Модуль 16: другорядна кнопка (components/ui/Button, variant="secondary") і дія в порожньому стані */
+.secondary-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;border:1px solid #dfe4ec;border-radius:7px;background:#fff;color:var(--blue);font-size:13px;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s}
+.secondary-button:hover{border-color:var(--blue);background:var(--soft-blue)}
+.empty-list .secondary-button{justify-self:center;margin-top:6px}
