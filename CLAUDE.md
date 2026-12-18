@@ -42,6 +42,7 @@
 - Проєкт і Screen Map (розділ 7) — [docs/Project-Design-Family-Budget.md](docs/Project-Design-Family-Budget.md)
 - Модель даних — [docs/DATA_MODEL.md](docs/DATA_MODEL.md)
 - Критерії приймання — [docs/ACCEPTANCE_CRITERIA.md](docs/ACCEPTANCE_CRITERIA.md)
+- Правила форм (поля, помилки, поведінка) — [docs/FORMS.md](docs/FORMS.md)
 - Задачі — [docs/TASKS.md](docs/TASKS.md)
 - План прототипу — [docs/PROTOTYPE.md](docs/PROTOTYPE.md)
 - Журнал роботи з агентом — [docs/AGENT_LOG.md](docs/AGENT_LOG.md)
