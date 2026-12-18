@@ -25,12 +25,13 @@
 | `app/not-found.tsx` | Сторінка 404 для невідомих адрес |
 | `app/globals.css` | Усі стилі |
 | `components/` | UI-компоненти, один компонент на файл. `*Screen` — екрани зі станом (`OverviewScreen`, `TransactionsScreen`, `BudgetsScreen`); `NavMenu` — меню з підсвічуванням активного пункту |
-| `components/ui/` | Базові компоненти без доменної логіки: `Button`, `SectionHeading`, `EmptyState`, `SearchInput`. Перед новим елементом шукай готовий тут |
+| `components/ui/` | Базові компоненти без доменної логіки: `Button`, `SectionHeading`, `EmptyState`, `SearchInput`, `FormField`. Перед новим елементом шукай готовий тут |
 | `hooks/useBudgetData.ts` | Завантаження/збереження даних бюджету, додавання й видалення операцій |
 | `hooks/useMonth.ts` | Вибраний місяць в адресі `?month=YYYY-MM` |
 | `lib/types.ts` | Усі доменні типи |
 | `lib/data.ts` | Мок-дані за `DATA_MODEL.md` (каталог категорій, демо-операції, типовий ліміт) і функції `get…` для них — єдине джерело даних для екранів |
 | `lib/budget.ts` | Чисті функції: перевірки (type guards), форматування, місяці, суми, відсотки |
+| `lib/validation.ts` | Перевірка форм за [docs/FORMS.md](docs/FORMS.md): помилки по полях і готова операція |
 | `lib/storage.ts` | Єдине місце доступу до `localStorage` |
 | `public/` | Статичні файли (зображення) |
 | `tests/` | E2E-тести Playwright; конфіг — `playwright.config.ts` |

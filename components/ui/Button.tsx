@@ -12,13 +12,14 @@ type Props = {
   href?: string;
   type?: "button" | "submit";
   onClick?: () => void;
+  disabled?: boolean;
 };
 
 const variantClass = { primary: "add-button", submit: "submit-button", secondary: "secondary-button" } as const;
 
 /** Базова кнопка застосунку. Вигляд задають наявні класи в globals.css. */
-export function Button({ children, variant = "primary", href, type = "button", onClick }: Props) {
+export function Button({ children, variant = "primary", href, type = "button", onClick, disabled }: Props) {
   const className = variantClass[variant];
   if (href) return <Link className={className} href={href}>{children}</Link>;
-  return <button className={className} type={type} onClick={onClick}>{children}</button>;
+  return <button className={className} type={type} onClick={onClick} disabled={disabled}>{children}</button>;
 }
