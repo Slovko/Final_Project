@@ -4,10 +4,9 @@ import { useState } from "react";
 import { useBudgetData } from "@/hooks/useBudgetData";
 import { useMonth } from "@/hooks/useMonth";
 import { newestFirst, shiftMonthKey, transactionsOfMonth } from "@/lib/budget";
-import { Modal } from "./Modal";
+import { AddTransactionModal } from "./AddTransactionModal";
 import { MonthSwitch } from "./MonthSwitch";
 import { PageHeading } from "./PageHeading";
-import { TransactionForm } from "./TransactionForm";
 import { TransactionsPage } from "./TransactionsPage";
 
 /** Екран «Операції» (`/transactions`): повна історія місяця з пошуком за описом. */
@@ -26,8 +25,6 @@ export function TransactionsScreen() {
     <MonthSwitch month={month} onShift={(delta) => setMonth(shiftMonthKey(month, delta))} />
     <TransactionsPage items={visible} categories={categories} search={search} onSearchChange={setSearch} onDelete={deleteTransaction} />
 
-    {adding && <Modal onClose={() => setAdding(false)}>
-      <TransactionForm categories={categories} onSubmit={(transaction) => { addTransaction(transaction); setAdding(false); }} />
-    </Modal>}
+    {adding && <AddTransactionModal categories={categories} onAdd={addTransaction} onClose={() => setAdding(false)} />}
   </>;
 }

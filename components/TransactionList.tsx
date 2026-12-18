@@ -2,6 +2,7 @@ import { IconDownload, IconTrash } from "@tabler/icons-react";
 import { money } from "@/lib/budget";
 import type { Category, Transaction } from "@/lib/types";
 import { categoryIcon } from "./categoryIcon";
+import { EmptyState } from "./ui/EmptyState";
 
 type Props = {
   items: Transaction[];
@@ -11,7 +12,7 @@ type Props = {
 };
 
 export function TransactionList({ items, categories, onDelete }: Props) {
-  if (!items.length) return <div className="empty-list"><strong>Поки немає операцій</strong><span>Додай перший дохід або витрату.</span></div>;
+  if (!items.length) return <EmptyState title="Поки немає операцій" text="Додай перший дохід або витрату." />;
   return <div className={"transaction-table" + (onDelete ? " with-actions" : "")}>
     <div className="transaction-head"><span>Дата</span><span>Категорія</span><span>Опис</span><span>Сума</span>{onDelete && <span aria-hidden="true" />}</div>
     {items.map((item) => {

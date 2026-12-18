@@ -1,4 +1,5 @@
 import { IconPlus } from "@tabler/icons-react";
+import { Button } from "./ui/Button";
 
 type Props = {
   title: string;
@@ -11,6 +12,6 @@ type Props = {
 export function PageHeading({ title, description = "Плануйте витрати разом, контролюйте бюджет і заощаджуйте на спільні цілі.", onAdd }: Props) {
   return <div className="page-heading">
     <div className="page-heading-copy"><h1>{title}</h1><p>{description}</p></div>
-    {onAdd && <button className="add-button" onClick={onAdd}><IconPlus size={19} />Додати транзакцію</button>}
+    {onAdd && <Button onClick={onAdd}><IconPlus size={19} />Додати транзакцію</Button>}
   </div>;
 }

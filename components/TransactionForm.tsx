@@ -1,6 +1,7 @@
 import { FormEvent, useState } from "react";
 import { isCategoryId, isPositiveAmount, isValidDate, today } from "@/lib/budget";
 import type { Category, CategoryId, Transaction, TransactionType } from "@/lib/types";
+import { Button } from "./ui/Button";
 
 type Props = {
   categories: Category[];
@@ -33,7 +34,7 @@ export function TransactionForm({ categories, onSubmit }: Props) {
       <label>Сума, ₴<input required type="number" min="1" step="1" value={amount} onChange={(event) => setAmount(event.target.value)} placeholder="0" /></label>
       <label>Категорія<select value={category} onChange={(event) => { if (isCategoryId(event.target.value)) setCategory(event.target.value); }}>{categories.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
       <label>Дата<input type="date" value={date} onChange={(event) => setDate(event.target.value)} /></label>
-      <button className="submit-button" type="submit">Зберегти операцію</button>
+      <Button variant="submit" type="submit">Зберегти операцію</Button>
     </form>
   </>;
 }

@@ -25,6 +25,7 @@
 | `app/not-found.tsx` | Сторінка 404 для невідомих адрес |
 | `app/globals.css` | Усі стилі |
 | `components/` | UI-компоненти, один компонент на файл. `*Screen` — екрани зі станом (`OverviewScreen`, `TransactionsScreen`, `BudgetsScreen`); `NavMenu` — меню з підсвічуванням активного пункту |
+| `components/ui/` | Базові компоненти без доменної логіки: `Button`, `SectionHeading`, `EmptyState`. Перед новим елементом шукай готовий тут |
 | `hooks/useBudgetData.ts` | Завантаження/збереження даних бюджету, додавання й видалення операцій |
 | `hooks/useMonth.ts` | Вибраний місяць в адресі `?month=YYYY-MM` |
 | `lib/types.ts` | Усі доменні типи |

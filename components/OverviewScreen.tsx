@@ -4,13 +4,12 @@ import { useState } from "react";
 import { useBudgetData } from "@/hooks/useBudgetData";
 import { useMonth } from "@/hooks/useMonth";
 import { newestFirst, shiftMonthKey, sumOf, transactionsOfMonth } from "@/lib/budget";
+import { AddTransactionModal } from "./AddTransactionModal";
 import { CategoryBudgets } from "./CategoryBudgets";
 import { Metrics } from "./Metrics";
-import { Modal } from "./Modal";
 import { MonthSwitch } from "./MonthSwitch";
 import { PageHeading } from "./PageHeading";
 import { RecentTransactions } from "./RecentTransactions";
-import { TransactionForm } from "./TransactionForm";
 
 /** Екран «Огляд» (`/`): підсумок місяця, ліміти категорій і останні операції. */
 export function OverviewScreen() {
@@ -35,8 +34,6 @@ export function OverviewScreen() {
       <RecentTransactions items={newestFirst(monthTransactions)} categories={categories} month={month} />
     </section>
 
-    {adding && <Modal onClose={() => setAdding(false)}>
-      <TransactionForm categories={categories} onSubmit={(transaction) => { addTransaction(transaction); setAdding(false); }} />
-    </Modal>}
+    {adding && <AddTransactionModal categories={categories} onAdd={addTransaction} onClose={() => setAdding(false)} />}
   </>;
 }
